@@ -1,0 +1,31 @@
+<div class="layout">
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <h1>Finca Fácil</h1>
+      <span class="subtitle">Panel de control</span>
+    </div>
+
+    <div class="header-right">
+      <span class="user-name">👤 {{ usuarioNombre }}</span>
+      <button class="btn-logout" (click)="logout()">Salir</button>
+    </div>
+  </header>
+
+  <div class="body">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <ul>
+        <li><a routerLink="/gestion-animal" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Dashboard</a></li>
+        <li><a routerLink="/gestion-animal/lista" routerLinkActive="active">Gestión de chivos</a></li>
+        <li><a routerLink="/cliente" routerLinkActive="active">Clientes</a></li>
+        <li><a routerLink="/estadisticas" routerLinkActive="active">Estadísticas</a></li>
+      </ul>
+    </aside>
+
+    <!-- AQUI SE CARGAN TODAS LAS PANTALLAS -->
+    <main class="main">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

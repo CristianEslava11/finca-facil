@@ -1,0 +1,98 @@
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <h1>Distribución por Sexo y Edad</h1>
+      <p class="subtitle">Análisis de la población por características demográficas</p>
+    </div>
+    <button class="btn-back" routerLink="/estadisticas/dashboard">← Volver</button>
+  </div>
+
+  <div *ngIf="loading" class="status">Cargando datos...</div>
+  <div *ngIf="errorMsg" class="status error">{{ errorMsg }}</div>
+
+  <div *ngIf="!loading && !errorMsg">
+    <!-- DISTRIBUCIÓN POR SEXO -->
+    <section class="stats-section">
+      <h2 class="section-title">⚧️ Distribución por Sexo</h2>
+      <div class="distribution-grid">
+        <div class="dist-card male">
+          <div class="dist-icon">♂️</div>
+          <h3>Machos</h3>
+          <p class="dist-number">{{ data.porSexo.machos }}</p>
+          <div class="progress-bar">
+            <div class="progress-fill male" [style.width.%]="porcentajeSexo(data.porSexo.machos)"></div>
+          </div>
+          <p class="progress-text">{{ porcentajeSexo(data.porSexo.machos) | number:'1.1-1' }}%</p>
+        </div>
+
+        <div class="dist-card female">
+          <div class="dist-icon">♀️</div>
+          <h3>Hembras</h3>
+          <p class="dist-number">{{ data.porSexo.hembras }}</p>
+          <div class="progress-bar">
+            <div class="progress-fill female" [style.width.%]="porcentajeSexo(data.porSexo.hembras)"></div>
+          </div>
+          <p class="progress-text">{{ porcentajeSexo(data.porSexo.hembras) | number:'1.1-1' }}%</p>
+        </div>
+      </div>
+      
+      <div class="total-box">
+        <p>Total animales activos: <strong>{{ totalSexo }}</strong></p>
+      </div>
+    </section>
+
+    <!-- DISTRIBUCIÓN POR EDAD -->
+    <section class="stats-section">
+      <h2 class="section-title">📅 Distribución por Edad</h2>
+      <div class="age-grid">
+        <div class="age-card baby">
+          <div class="age-icon">🐣</div>
+          <h3>Crías</h3>
+          <p class="age-detail">0 - 6 meses</p>
+          <p class="age-number">{{ data.porEdad.crias }}</p>
+          <div class="progress-bar">
+            <div class="progress-fill baby" [style.width.%]="porcentajeEdad(data.porEdad.crias)"></div>
+          </div>
+          <p class="progress-text">{{ porcentajeEdad(data.porEdad.crias) | number:'1.1-1' }}%</p>
+        </div>
+
+        <div class="age-card young">
+          <div class="age-icon">🐐</div>
+          <h3>Jóvenes</h3>
+          <p class="age-detail">7 - 12 meses</p>
+          <p class="age-number">{{ data.porEdad.jovenes }}</p>
+          <div class="progress-bar">
+            <div class="progress-fill young" [style.width.%]="porcentajeEdad(data.porEdad.jovenes)"></div>
+          </div>
+          <p class="progress-text">{{ porcentajeEdad(data.porEdad.jovenes) | number:'1.1-1' }}%</p>
+        </div>
+
+        <div class="age-card adult">
+          <div class="age-icon">🐏</div>
+          <h3>Adultos</h3>
+          <p class="age-detail">13 - 36 meses</p>
+          <p class="age-number">{{ data.porEdad.adultos }}</p>
+          <div class="progress-bar">
+            <div class="progress-fill adult" [style.width.%]="porcentajeEdad(data.porEdad.adultos)"></div>
+          </div>
+          <p class="progress-text">{{ porcentajeEdad(data.porEdad.adultos) | number:'1.1-1' }}%</p>
+        </div>
+
+        <div class="age-card old">
+          <div class="age-icon">🦌</div>
+          <h3>Viejos</h3>
+          <p class="age-detail">Más de 36 meses</p>
+          <p class="age-number">{{ data.porEdad.viejos }}</p>
+          <div class="progress-bar">
+            <div class="progress-fill old" [style.width.%]="porcentajeEdad(data.porEdad.viejos)"></div>
+          </div>
+          <p class="progress-text">{{ porcentajeEdad(data.porEdad.viejos) | number:'1.1-1' }}%</p>
+        </div>
+      </div>
+
+      <div class="total-box">
+        <p>Total animales por edad: <strong>{{ totalEdad }}</strong></p>
+      </div>
+    </section>
+  </div>
+</div>

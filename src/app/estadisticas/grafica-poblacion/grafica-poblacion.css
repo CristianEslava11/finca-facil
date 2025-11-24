@@ -1,0 +1,213 @@
+.page-container {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.page-header {
+  margin-bottom: 2rem;
+}
+
+.page-header h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #e5e7eb;
+  margin: 0 0 0.5rem 0;
+}
+
+.subtitle {
+  color: #9ca3af;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.status {
+  background: #1f2937;
+  border: 1px solid #374151;
+  padding: 1rem;
+  border-radius: 8px;
+  color: #e5e7eb;
+  text-align: center;
+}
+
+.status.error {
+  background: #7f1d1d;
+  border-color: #dc2626;
+  color: #fecaca;
+}
+
+.content-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* Resumen Total */
+.summary-card {
+  background: #020617;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.summary-icon {
+  font-size: 4rem;
+  opacity: 0.8;
+}
+
+.summary-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.summary-label {
+  color: #9ca3af;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.summary-value {
+  color: #e5e7eb;
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+/* Estados Productivos */
+.estados-card {
+  background: #020617;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  padding: 2rem;
+}
+
+.section-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #e5e7eb;
+  margin: 0 0 1.5rem 0;
+}
+
+.estados-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.estado-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.estado-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.estado-nombre {
+  color: #e5e7eb;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.estado-cantidad {
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
+
+.progress-bar-container {
+  height: 24px;
+  background: #111827;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #374151;
+}
+
+.progress-bar {
+  height: 100%;
+  transition: width 0.5s ease;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 0.5rem;
+}
+
+.progress-bar.primary { background: #3b82f6; }
+.progress-bar.success { background: #10b981; }
+.progress-bar.warning { background: #f59e0b; }
+.progress-bar.danger { background: #ef4444; }
+.progress-bar.info { background: #06b6d4; }
+.progress-bar.secondary { background: #6366f1; }
+
+.estado-porcentaje {
+  text-align: right;
+  color: #9ca3af;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* Cards Grid */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.info-card {
+  background: #020617;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  transition: all 0.2s;
+}
+
+.info-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+.card-icon {
+  font-size: 2rem;
+  opacity: 0.8;
+}
+
+.card-label {
+  color: #9ca3af;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.card-value {
+  color: #e5e7eb;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.card-percent {
+  color: #9ca3af;
+  font-size: 0.85rem;
+}
+
+/* Color variants for cards */
+.info-card.primary { border-color: #3b82f6; }
+.info-card.success { border-color: #10b981; }
+.info-card.warning { border-color: #f59e0b; }
+.info-card.danger { border-color: #ef4444; }
+.info-card.info { border-color: #06b6d4; }
+.info-card.secondary { border-color: #6366f1; }
+
+.info-card.primary .card-value { color: #3b82f6; }
+.info-card.success .card-value { color: #10b981; }
+.info-card.warning .card-value { color: #f59e0b; }
+.info-card.danger .card-value { color: #ef4444; }
+.info-card.info .card-value { color: #06b6d4; }
+.info-card.secondary .card-value { color: #6366f1; }

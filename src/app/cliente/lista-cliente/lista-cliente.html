@@ -1,0 +1,79 @@
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <h1>Gestión de Clientes</h1>
+      <p class="subtitle">Administra la información de tus clientes</p>
+    </div>
+    <button class="btn-primary" routerLink="/cliente/crear">
+      + Nuevo Cliente
+    </button>
+  </div>
+
+  <!-- ESTADÍSTICAS RÁPIDAS -->
+  <section class="stats-cards">
+    <div class="stat-card">
+      <h3>Total Clientes</h3>
+      <p class="stat-number">{{ totalClientes }}</p>
+    </div>
+    <div class="stat-card">
+      <h3>En esta página</h3>
+      <p class="stat-number">{{ clientes.length }}</p>
+    </div>
+    <div class="stat-card">
+      <h3>Página actual</h3>
+      <p class="stat-number">{{ page }} de {{ totalPages }}</p>
+    </div>
+  </section>
+
+  <!-- TABLA DE CLIENTES -->
+  <section class="table-section">
+    <div *ngIf="loading" class="status">Cargando clientes...</div>
+    <div *ngIf="errorMsg" class="status error">{{ errorMsg }}</div>
+
+    <table *ngIf="!loading && clientes.length" class="data-table">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Email</th>
+          <th>Teléfono</th>
+          <th>Dirección</th>
+          <th class="actions-col">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let cliente of clientes">
+          <td>{{ cliente.nombre }}</td>
+          <td>{{ cliente.email || 'N/A' }}</td>
+          <td>{{ cliente.telefono || 'N/A' }}</td>
+          <td>{{ cliente.direccion || 'N/A' }}</td>
+          <td class="actions-col">
+            <button class="btn-action btn-view" (click)="irDetalle(cliente.id)" title="Ver detalle">
+              👁️
+            </button>
+            <button class="btn-action btn-edit" (click)="irEditar(cliente.id)" title="Editar">
+              ✏️
+            </button>
+            <button class="btn-action btn-delete" (click)="eliminarCliente(cliente.id, cliente.nombre)" title="Eliminar">
+              🗑️
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p *ngIf="!loading && !clientes.length" class="status">
+      No hay clientes registrados. Crea el primero haciendo clic en "Nuevo Cliente".
+    </p>
+
+    <!-- PAGINACIÓN -->
+    <div *ngIf="totalPages > 1" class="pagination">
+      <button class="btn-page" [disabled]="page === 1" (click)="prevPage()">
+        ← Anterior
+      </button>
+      <span class="page-info">Página {{ page }} de {{ totalPages }}</span>
+      <button class="btn-page" [disabled]="page === totalPages" (click)="nextPage()">
+        Siguiente →
+      </button>
+    </div>
+  </section>
+</div>

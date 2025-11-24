@@ -1,0 +1,120 @@
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <h1>Detalle del Cliente</h1>
+      <p class="subtitle">Información completa del cliente</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn-secondary" (click)="volver()">← Volver</button>
+      <button class="btn-warning" (click)="irEditar()" *ngIf="cliente">✏️ Editar</button>
+      <button class="btn-danger" (click)="eliminar()" *ngIf="cliente">🗑️ Eliminar</button>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="status">Cargando información...</div>
+  <div *ngIf="errorMsg" class="status error">{{ errorMsg }}</div>
+
+  <div *ngIf="!loading && cliente" class="detail-card">
+    <div class="detail-section">
+      <h2 class="section-title">👤 Información Personal</h2>
+      <div class="info-grid">
+        <div class="info-item">
+          <label>Nombre:</label>
+          <p class="info-value">{{ cliente.nombre }}</p>
+        </div>
+        
+        <div class="info-item">
+          <label>Email:</label>
+          <p class="info-value">{{ cliente.email || 'No registrado' }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <h2 class="section-title">📞 Información de Contacto</h2>
+      <div class="info-grid">
+        <div class="info-item">
+          <label>Teléfono:</label>
+          <p class="info-value">{{ cliente.telefono || 'No registrado' }}</p>
+        </div>
+        
+        <div class="info-item">
+          <label>Dirección:</label>
+          <p class="info-value">{{ cliente.direccion || 'No registrada' }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <h2 class="section-title">🔑 Información del Sistema</h2>
+      <div class="info-grid">
+        <div class="info-item">
+          <label>ID de Cliente:</label>
+          <p class="info-value id-value">{{ cliente.id }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHIVOS VENDIDOS A ESTE CLIENTE -->
+    <div class="detail-section">
+      <h2 class="section-title">💰 Chivos Vendidos a este Cliente</h2>
+      <div *ngIf="loadingChivos" class="status">Cargando chivos...</div>
+      
+      <div *ngIf="!loadingChivos && chivosVendidos.length === 0" class="empty-state">
+        <p>No se han vendido chivos a este cliente</p>
+      </div>
+
+      <div *ngIf="!loadingChivos && chivosVendidos.length > 0" class="chivos-list">
+        <div class="chivo-card" *ngFor="let chivo of chivosVendidos" (click)="verDetalleChivo(chivo.id)">
+          <div class="chivo-info">
+            <h3>{{ chivo.nombre }}</h3>
+            <p class="chivo-meta">
+              {{ chivo.sexo === 'M' ? '🐐 Macho' : '🐐 Hembra' }} • {{ chivo.edadMeses }} meses
+            </p>
+          </div>
+          <div class="chivo-precio">
+            <span class="precio-label">Precio venta:</span>
+            <span class="precio-value">${{ chivo.precioVenta | number:'1.0-0' }}</span>
+          </div>
+        </div>
+        <div class="total-section">
+          <strong>Total vendido:</strong>
+          <span class="total-value">
+            ${{ calcularTotalVendido() | number:'1.0-0' }} COP
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHIVOS COMPRADOS A ESTE CLIENTE -->
+    <div class="detail-section">
+      <h2 class="section-title">🛒 Chivos Comprados a este Cliente</h2>
+      <div *ngIf="loadingChivos" class="status">Cargando chivos...</div>
+      
+      <div *ngIf="!loadingChivos && chivosComprados.length === 0" class="empty-state">
+        <p>No se han comprado chivos a este cliente</p>
+      </div>
+
+      <div *ngIf="!loadingChivos && chivosComprados.length > 0" class="chivos-list">
+        <div class="chivo-card" *ngFor="let chivo of chivosComprados" (click)="verDetalleChivo(chivo.id)">
+          <div class="chivo-info">
+            <h3>{{ chivo.nombre }}</h3>
+            <p class="chivo-meta">
+              {{ chivo.sexo === 'M' ? '🐐 Macho' : '🐐 Hembra' }} • {{ chivo.edadMeses }} meses
+            </p>
+          </div>
+          <div class="chivo-precio">
+            <span class="precio-label">Precio compra:</span>
+            <span class="precio-value compra">${{ chivo.precioCompra | number:'1.0-0' }}</span>
+          </div>
+        </div>
+        <div class="total-section">
+          <strong>Total comprado:</strong>
+          <span class="total-value compra">
+            ${{ calcularTotalComprado() | number:'1.0-0' }} COP
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

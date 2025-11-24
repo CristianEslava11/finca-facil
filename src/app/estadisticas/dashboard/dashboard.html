@@ -1,0 +1,217 @@
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <h1>Estadísticas Generales</h1>
+      <p class="subtitle">Resumen completo de la finca</p>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="status">Cargando estadísticas...</div>
+  <div *ngIf="errorMsg" class="status error">{{ errorMsg }}</div>
+
+  <!-- ESTADÍSTICAS PRINCIPALES -->
+  <div *ngIf="!loading && !errorMsg">
+    <!-- SECCIÓN: INVENTARIO GENERAL -->
+    <section class="stats-section">
+      <h2 class="section-title">📊 Inventario General</h2>
+      <div class="stats-grid">
+        <div class="stat-card primary">
+          <div class="stat-icon">🐐</div>
+          <h3>Total Animales</h3>
+          <p class="stat-number">{{ stats.totalAnimales }}</p>
+        </div>
+
+        <div class="stat-card success">
+          <div class="stat-icon">✅</div>
+          <h3>Animales Activos</h3>
+          <p class="stat-number">{{ stats.animalesActivos }}</p>
+        </div>
+
+        <div class="stat-card warning">
+          <div class="stat-icon">💰</div>
+          <h3>Animales Vendidos</h3>
+          <p class="stat-number">{{ stats.animalesVendidos }}</p>
+        </div>
+
+        <div class="stat-card danger">
+          <div class="stat-icon">☠️</div>
+          <h3>Animales Muertos</h3>
+          <p class="stat-number">{{ stats.animalesMuertos }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: MOVIMIENTOS -->
+    <section class="stats-section">
+      <h2 class="section-title">📝 Movimientos y Ventas</h2>
+      <div class="stats-grid">
+        <div class="stat-card info">
+          <div class="stat-icon">💵</div>
+          <h3>Total Ventas</h3>
+          <p class="stat-number">{{ stats.totalVentas }}</p>
+          <p class="stat-label">movimientos</p>
+        </div>
+
+        <div class="stat-card success">
+          <div class="stat-icon">💰</div>
+          <h3>Ingresos por Ventas</h3>
+          <p class="stat-number">${{ stats.totalVentasDinero | number:'1.0-0' }}</p>
+          <p class="stat-label">COP</p>
+        </div>
+
+        <div class="stat-card danger">
+          <div class="stat-icon">💀</div>
+          <h3>Total Muertes</h3>
+          <p class="stat-number">{{ stats.totalMuertes }}</p>
+          <p class="stat-label">registradas</p>
+        </div>
+
+        <div class="stat-card success">
+          <div class="stat-icon">🐣</div>
+          <h3>Total Nacimientos</h3>
+          <p class="stat-number">{{ stats.totalNacimientos }}</p>
+          <p class="stat-label">registrados</p>
+        </div>
+
+        <div class="stat-card secondary">
+          <div class="stat-icon">👥</div>
+          <h3>Clientes</h3>
+          <p class="stat-number">{{ stats.totalClientes }}</p>
+          <p class="stat-label">registrados</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: CONTABILIDAD -->
+    <section class="stats-section">
+      <h2 class="section-title">💳 Contabilidad y Finanzas</h2>
+      <div class="stats-grid">
+        <div class="stat-card success-big">
+          <div class="stat-icon">📈</div>
+          <h3>Ingresos por Ventas</h3>
+          <p class="stat-number">${{ stats.totalVentasDinero | number:'1.0-0' }}</p>
+          <p class="stat-label">COP</p>
+        </div>
+
+        <div class="stat-card danger-big">
+          <div class="stat-icon">📉</div>
+          <h3>Gastos en Compras</h3>
+          <p class="stat-number">${{ stats.totalComprasDinero | number:'1.0-0' }}</p>
+          <p class="stat-label">COP</p>
+        </div>
+
+        <div class="stat-card" [ngClass]="stats.gananciaNeta >= 0 ? 'primary-big' : 'danger-big'">
+          <div class="stat-icon">{{ stats.gananciaNeta >= 0 ? '✅' : '⚠️' }}</div>
+          <h3>Ganancia Neta</h3>
+          <p class="stat-number">${{ stats.gananciaNeta | number:'1.0-0' }}</p>
+          <p class="stat-label">COP</p>
+        </div>
+
+        <div class="stat-card info-big">
+          <div class="stat-icon">📦</div>
+          <h3>Valor Inventario Actual</h3>
+          <p class="stat-number">${{ stats.valorInventarioActual | number:'1.0-0' }}</p>
+          <p class="stat-label">Chivos activos</p>
+        </div>
+
+        <div class="stat-card warning-big">
+          <div class="stat-icon">📊</div>
+          <h3>Margen Promedio</h3>
+          <p class="stat-number">${{ stats.margenGananciaPromedio | number:'1.0-0' }}</p>
+          <p class="stat-label">por chivo vendido</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: ANÁLISIS RÁPIDO -->
+    <section class="stats-section">
+      <h2 class="section-title">🔍 Análisis Rápido</h2>
+      <div class="analysis-grid">
+        <div class="analysis-card">
+          <h3>Tasa de Actividad</h3>
+          <div class="progress-bar">
+            <div 
+              class="progress-fill success" 
+              [style.width.%]="stats.totalAnimales > 0 ? (stats.animalesActivos / stats.totalAnimales * 100) : 0">
+            </div>
+          </div>
+          <p class="progress-text">
+            {{ stats.totalAnimales > 0 ? ((stats.animalesActivos / stats.totalAnimales * 100) | number:'1.1-1') : 0 }}% activos
+          </p>
+        </div>
+
+        <div class="analysis-card">
+          <h3>Animales Vendidos</h3>
+          <div class="progress-bar">
+            <div 
+              class="progress-fill warning" 
+              [style.width.%]="stats.totalAnimales > 0 ? (stats.animalesVendidos / stats.totalAnimales * 100) : 0">
+            </div>
+          </div>
+          <p class="progress-text">
+            {{ stats.totalAnimales > 0 ? ((stats.animalesVendidos / stats.totalAnimales * 100) | number:'1.1-1') : 0 }}% vendidos
+          </p>
+        </div>
+
+        <div class="analysis-card">
+          <h3>Tasa de Mortalidad</h3>
+          <div class="progress-bar">
+            <div 
+              class="progress-fill danger" 
+              [style.width.%]="stats.totalAnimales > 0 ? (stats.animalesMuertos / stats.totalAnimales * 100) : 0">
+            </div>
+          </div>
+          <p class="progress-text">
+            {{ stats.totalAnimales > 0 ? ((stats.animalesMuertos / stats.totalAnimales * 100) | number:'1.1-1') : 0 }}% muertos
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: GRÁFICAS VISUALES -->
+    <section class="stats-section">
+      <h2 class="section-title">📊 Visualización de Datos</h2>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3>Distribución de Inventario</h3>
+          <div class="chart-container">
+            <canvas #chartInventario></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <h3>Movimientos del Rebaño</h3>
+          <div class="chart-container">
+            <canvas #chartMovimientos></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card chart-wide">
+          <h3>Resumen Financiero</h3>
+          <div class="chart-container">
+            <canvas #chartFinanciero></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENLACES RÁPIDOS -->
+    <section class="quick-links">
+      <h2 class="section-title">🔗 Ver Más Estadísticas</h2>
+      <div class="links-grid">
+        <button class="link-card" routerLink="/estadisticas/sexo-edad">
+          <span class="link-icon">⚧️</span>
+          <span class="link-text">Distribución por Sexo y Edad</span>
+        </button>
+        <button class="link-card" routerLink="/estadisticas/poblacion">
+          <span class="link-icon">📈</span>
+          <span class="link-text">Gráfica de Población</span>
+        </button>
+        <button class="link-card" routerLink="/estadisticas/reportes">
+          <span class="link-icon">📄</span>
+          <span class="link-text">Reportes Detallados</span>
+        </button>
+      </div>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,51 @@
+<div class="mov-wrapper" *ngIf="chivo && !loading">
+
+  <div class="mov-header">
+    <div>
+      <h2>📋 Historial de Movimientos: {{ chivo.nombre }}</h2>
+      <p class="subtitle">
+        Estado actual: <span class="badge" [class.badge-active]="chivo.activo">{{ chivo.estadoProductivo }}</span> |
+        Sexo: {{ chivo.sexo === 'M' ? 'Macho' : 'Hembra' }} |
+        Total de movimientos: {{ movimientos.length }}
+      </p>
+    </div>
+  </div>
+
+  <!-- LÍNEA DE TIEMPO -->
+  <div class="timeline-container" *ngIf="movimientos.length">
+    <div class="timeline-item" *ngFor="let mov of movimientos; let i = index">
+      <div class="timeline-marker" [class]="getTipoClass(mov.tipo)">
+        <span class="timeline-icon">{{ getTipoIcon(mov.tipo) }}</span>
+      </div>
+      <div class="timeline-content">
+        <div class="timeline-header">
+          <h3 class="timeline-title">{{ mov.tipo }}</h3>
+          <span class="timeline-date">{{ formatearFecha(mov.fecha) }}</span>
+        </div>
+        <p class="timeline-description" *ngIf="mov.descripcion">{{ mov.descripcion }}</p>
+        <div class="timeline-details" *ngIf="getDetalles(mov)">
+          <span class="detail-badge">{{ getDetalles(mov) }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MENSAJE VACÍO -->
+  <div class="empty-state" *ngIf="!movimientos.length">
+    <div class="empty-icon">📝</div>
+    <h3>Sin movimientos registrados</h3>
+    <p>Este animal aún no tiene historial de movimientos.</p>
+  </div>
+
+  <!-- BOTÓN VOLVER -->
+  <div class="mov-footer">
+    <button type="button" class="btn-secondary" (click)="volver()">
+      ← Volver al detalle
+    </button>
+  </div>
+
+</div>
+
+<div class="loading-state" *ngIf="loading">
+  <p>Cargando historial...</p>
+</div>

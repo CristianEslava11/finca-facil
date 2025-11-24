@@ -1,0 +1,95 @@
+<div class="form-wrapper">
+  <div class="form-header">
+    <h2>🏷️ Vender Chivo: {{ chivoNombre }}</h2>
+    <button class="btn-secondary" (click)="cancelar()">Cancelar</button>
+  </div>
+
+  <div *ngIf="loading && !chivoNombre" class="status">
+    Cargando información...
+  </div>
+
+  <div *ngIf="errorMsg && errorMsg.includes('ya fue vendido')" class="status error">
+    {{ errorMsg }}
+    <button class="btn-primary" (click)="cancelar()" style="margin-top: 1rem;">
+      Volver al detalle
+    </button>
+  </div>
+
+  <form [formGroup]="formVenta" (ngSubmit)="vender()" *ngIf="chivoNombre && !errorMsg.includes('ya fue vendido')">
+
+    <div class="info-section">
+      <h3>💰 Información de Venta</h3>
+      <p class="info-text">Precio base registrado: <strong>${{ chivoPrecioBase | number:'1.0-0' }} COP</strong></p>
+    </div>
+
+    <div class="form-row">
+      <label for="precioVenta">Precio de Venta (COP) <span class="required">*</span></label>
+      <input
+        id="precioVenta"
+        type="number"
+        formControlName="precioVenta"
+        min="0"
+        step="1000"
+        placeholder="Ej: 500000"
+      />
+      <small *ngIf="campoInvalido('precioVenta')">
+        El precio de venta es obligatorio y debe ser mayor a 0.
+      </small>
+    </div>
+
+    <div class="form-row">
+      <label for="fechaVenta">Fecha de Venta <span class="required">*</span></label>
+      <input
+        id="fechaVenta"
+        type="date"
+        formControlName="fechaVenta"
+      />
+      <small *ngIf="campoInvalido('fechaVenta')">
+        La fecha de venta es obligatoria.
+      </small>
+    </div>
+
+    <div class="form-row">
+      <label for="clienteId">Cliente (Opcional)</label>
+      <select id="clienteId" formControlName="clienteId">
+        <option value="">-- Sin cliente asignado --</option>
+        <option *ngFor="let cliente of clientes" [value]="cliente.id">
+          {{ cliente.nombre }}
+        </option>
+      </select>
+      <small *ngIf="loadingClientes" class="info-text">Cargando clientes...</small>
+    </div>
+
+    <div class="form-row">
+      <label for="observaciones">Observaciones</label>
+      <textarea
+        id="observaciones"
+        formControlName="observaciones"
+        rows="4"
+        placeholder="Ej: Venta en buen estado, peso al momento de venta..."
+      ></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button
+        type="submit"
+        class="btn-success"
+        [disabled]="loading || formVenta.invalid"
+      >
+        {{ loading ? 'Registrando venta...' : '✓ Confirmar Venta' }}
+      </button>
+
+      <button
+        type="button"
+        class="btn-secondary"
+        (click)="cancelar()"
+        [disabled]="loading"
+      >
+        Cancelar
+      </button>
+    </div>
+
+    <p class="status success" *ngIf="successMsg">{{ successMsg }}</p>
+    <p class="status error" *ngIf="errorMsg && !errorMsg.includes('ya fue vendido')">{{ errorMsg }}</p>
+  </form>
+</div>

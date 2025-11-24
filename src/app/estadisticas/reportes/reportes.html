@@ -1,0 +1,110 @@
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <h1>Reportes Detallados</h1>
+      <p class="subtitle">Información detallada de movimientos y ubicaciones</p>
+    </div>
+    <button class="btn-back" routerLink="/estadisticas/dashboard">← Volver</button>
+  </div>
+
+  <div *ngIf="loading" class="status">Cargando reportes...</div>
+  <div *ngIf="errorMsg" class="status error">{{ errorMsg }}</div>
+
+  <div *ngIf="!loading && !errorMsg">
+    <!-- MOVIMIENTOS POR TIPO -->
+    <section class="report-section">
+      <h2 class="section-title">📝 Movimientos por Tipo</h2>
+      
+      <div class="summary-card">
+        <p class="summary-label">Total de movimientos registrados</p>
+        <p class="summary-value">{{ totalMovimientos }}</p>
+      </div>
+
+      <div class="table-container">
+        <table class="report-table" *ngIf="movimientosArray.length > 0">
+          <thead>
+            <tr>
+              <th>Tipo de Movimiento</th>
+              <th class="text-center">Cantidad</th>
+              <th class="text-right">Porcentaje</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of movimientosArray">
+              <td>
+                <span class="tipo-badge">{{ item[0] }}</span>
+              </td>
+              <td class="text-center">
+                <strong>{{ item[1] }}</strong>
+              </td>
+              <td class="text-right">
+                <div class="inline-progress">
+                  <div class="inline-bar">
+                    <div class="inline-fill" 
+                         [style.width.%]="totalMovimientos > 0 ? (item[1] / totalMovimientos * 100) : 0">
+                    </div>
+                  </div>
+                  <span class="percentage">
+                    {{ totalMovimientos > 0 ? ((item[1] / totalMovimientos * 100) | number:'1.1-1') : 0 }}%
+                  </span>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p *ngIf="movimientosArray.length === 0" class="empty-message">
+          No hay movimientos registrados aún.
+        </p>
+      </div>
+    </section>
+
+    <!-- ANIMALES POR UBICACIÓN -->
+    <section class="report-section">
+      <h2 class="section-title">📍 Animales por Ubicación</h2>
+      
+      <div class="summary-card">
+        <p class="summary-label">Total de animales en todas las ubicaciones</p>
+        <p class="summary-value">{{ totalAnimales }}</p>
+      </div>
+
+      <div class="table-container">
+        <table class="report-table" *ngIf="ubicacionesArray.length > 0">
+          <thead>
+            <tr>
+              <th>Ubicación</th>
+              <th class="text-center">Cantidad de Animales</th>
+              <th class="text-right">Porcentaje</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of ubicacionesArray">
+              <td>
+                <span class="ubicacion-badge">📌 {{ item[0] }}</span>
+              </td>
+              <td class="text-center">
+                <strong>{{ item[1] }}</strong>
+              </td>
+              <td class="text-right">
+                <div class="inline-progress">
+                  <div class="inline-bar">
+                    <div class="inline-fill success" 
+                         [style.width.%]="totalAnimales > 0 ? (item[1] / totalAnimales * 100) : 0">
+                    </div>
+                  </div>
+                  <span class="percentage">
+                    {{ totalAnimales > 0 ? ((item[1] / totalAnimales * 100) | number:'1.1-1') : 0 }}%
+                  </span>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p *ngIf="ubicacionesArray.length === 0" class="empty-message">
+          No hay ubicaciones registradas aún.
+        </p>
+      </div>
+    </section>
+  </div>
+</div>

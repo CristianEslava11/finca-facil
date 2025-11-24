@@ -1,0 +1,89 @@
+<div class="detalle-wrapper" *ngIf="!loading && chivo">
+
+  <div class="detalle-header">
+    <h2>Detalle del chivo: {{ chivo.nombre }}</h2>
+    <div class="acciones-header">
+      <button class="btn-secondary" (click)="volverLista()">Volver a la lista</button>
+      <button class="btn-info" (click)="verMovimientos()">📋 Historial</button>
+      <button class="btn-warning" (click)="editarChivo()" *ngIf="!chivo.vendido">✏️ Editar</button>
+      <button class="btn-success" (click)="venderChivo()" *ngIf="!chivo.vendido">💰 Vender</button>
+      <button class="btn-danger" (click)="eliminarChivo()" *ngIf="!chivo.vendido">🗑️ Eliminar</button>
+    </div>
+  </div>
+
+  <div class="detalle-grid">
+    <div class="detalle-card">
+      <h3>Información general</h3>
+      <p><strong>Nombre:</strong> {{ chivo.nombre }}</p>
+      <p><strong>Sexo:</strong> {{ chivo.sexo === 'M' ? 'Macho' : 'Hembra' }}</p>
+      <p><strong>Edad:</strong> {{ chivo.edadMeses }} meses</p>
+      <p><strong>Ubicación:</strong> {{ chivo.ubicacion }}</p>
+    </div>
+
+    <div class="detalle-card">
+      <h3>Estado productivo</h3>
+      <p><strong>Estado actual:</strong> {{ chivo.estadoProductivo }}</p>
+      <p><strong>Activo:</strong> {{ chivo.activo ? 'Sí' : 'No' }}</p>
+      <p><strong>Vendido:</strong> {{ chivo.vendido ? 'Sí' : 'No' }}</p>
+    </div>
+
+    <div class="detalle-card">
+      <h3>Peso</h3>
+      <p *ngIf="chivo.ultimoPesoKg != null">
+        <strong>Último peso:</strong> {{ chivo.ultimoPesoKg }} kg
+      </p>
+      <p *ngIf="chivo.fechaUltimoPeso">
+        <strong>Fecha último peso:</strong> {{ chivo.fechaUltimoPeso }}
+      </p>
+      <p *ngIf="chivo.ultimoPesoKg == null && !chivo.fechaUltimoPeso">
+        No hay registros de peso todavía.
+      </p>
+    </div>
+
+    <div class="detalle-card">
+      <h3>Precio</h3>
+      <p *ngIf="chivo.precio != null">
+        <strong>Precio:</strong> ${{ chivo.precio | number:'1.0-0' }} COP
+      </p>
+      <p *ngIf="chivo.precio == null">
+        No se ha asignado un precio.
+      </p>
+    </div>
+
+    <div class="detalle-card" *ngIf="chivo.vendido">
+      <h3>💸 Información de Venta</h3>
+      <p><strong>Estado:</strong> <span style="color: #10b981;">VENDIDO</span></p>
+      <p *ngIf="chivo.precioVenta != null">
+        <strong>Precio de venta:</strong> ${{ chivo.precioVenta | number:'1.0-0' }} COP
+      </p>
+      <p *ngIf="chivo.fechaVenta">
+        <strong>Fecha de venta:</strong> {{ chivo.fechaVenta }}
+      </p>
+    </div>
+  </div>
+
+  <!-- GRÁFICA DE EVOLUCIÓN DE PESO -->
+  <div class="detalle-chart" *ngIf="tieneDatosPeso()">
+    <h3>📈 Evolución del Peso</h3>
+    <div class="chart-container">
+      <canvas #chartPeso></canvas>
+    </div>
+  </div>
+
+  <div class="detalle-movimientos-resumen" *ngIf="chivo.movimientos?.length">
+    <h3>Últimos movimientos</h3>
+    <ul>
+      <li *ngFor="let mov of chivo.movimientos | slice:0:5">
+        <strong>{{ mov.fecha }}</strong> - {{ mov.tipo }} 
+        <span *ngIf="mov.descripcion"> ({{ mov.descripcion }})</span>
+      </li>
+    </ul>
+    <button class="btn-link" (click)="verMovimientos()">Ver todos los movimientos</button>
+  </div>
+</div>
+
+<div *ngIf="loading" class="status">Cargando detalle...</div>
+<div *ngIf="!loading && errorMsg" class="status error">{{ errorMsg }}</div>
+<div *ngIf="!loading && !chivo && !errorMsg" class="status">
+  No se encontró información para este chivo.
+</div>

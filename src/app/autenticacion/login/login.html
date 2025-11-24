@@ -1,0 +1,110 @@
+<div class="login-wrapper">
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <div class="branding">
+      <div class="logo-container">
+        <span class="logo-icon">🐐</span>
+      </div>
+      <h1 class="app-title">Finca Fácil</h1>
+      <p class="app-subtitle">Sistema de Gestión Ganadera</p>
+    </div>
+    
+    <div class="features">
+      <div class="feature-item">
+        <span class="feature-icon">📊</span>
+        <div>
+          <h3>Estadísticas en Tiempo Real</h3>
+          <p>Monitorea el rendimiento de tu finca con dashboards interactivos</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🐑</span>
+        <div>
+          <h3>Gestión de Animales</h3>
+          <p>Control completo de tu ganado caprino con historial detallado</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">💰</span>
+        <div>
+          <h3>Control Financiero</h3>
+          <p>Registra ventas, compras y calcula ganancias automáticamente</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Form Section -->
+  <div class="login-section">
+    <div class="login-container">
+      <div class="form-header">
+        <h2 class="title">Bienvenido</h2>
+        <p class="subtitle">Ingresa tus credenciales para continuar</p>
+      </div>
+
+      <form [formGroup]="formLogin" (ngSubmit)="login()">
+        <!-- EMAIL -->
+        <div class="form-group">
+          <label for="email">
+            <span class="label-icon">📧</span>
+            Correo Electrónico
+          </label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="tu@correo.com"
+          />
+          <small
+            class="error"
+            *ngIf="
+              formLogin.get('email')?.touched &&
+              formLogin.get('email')?.invalid
+            "
+          >
+            ⚠️ El email no es válido.
+          </small>
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="form-group">
+          <label for="password">
+            <span class="label-icon">🔒</span>
+            Contraseña
+          </label>
+          <input
+            id="password"
+            type="password"
+            formControlName="password"
+            placeholder="********"
+          />
+          <small
+            class="error"
+            *ngIf="
+              formLogin.get('password')?.touched &&
+              formLogin.get('password')?.invalid
+            "
+          >
+            ⚠️ La contraseña es obligatoria.
+          </small>
+        </div>
+
+        <!-- ERROR DEL SERVIDOR -->
+        <div class="server-error" *ngIf="errorMsg">
+          <span class="error-icon">❌</span>
+          <p>{{ errorMsg }}</p>
+        </div>
+
+        <!-- BOTÓN -->
+        <button type="submit" [disabled]="loading || formLogin.invalid" class="btn-primary">
+          <span *ngIf="!loading">🚀 Ingresar</span>
+          <span *ngIf="loading" class="loading-spinner">⏳ Ingresando…</span>
+        </button>
+      </form>
+
+      <div class="footer-note">
+        <p>¿Problemas para acceder? Contacta al administrador</p>
+      </div>
+    </div>
+  </div>
+</div>

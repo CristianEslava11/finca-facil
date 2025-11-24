@@ -1,0 +1,187 @@
+<div class="comprar-wrapper">
+  <div class="comprar-header">
+    <h2>🛒 Registrar Compra de Chivos</h2>
+    <p class="subtitle">Agrega uno o varios chivos a tu inventario</p>
+  </div>
+
+  <form [formGroup]="formularioCompra" (ngSubmit)="registrarCompra()">
+    <!-- Información General -->
+    <div class="seccion-general">
+      <h3>Información General de la Compra</h3>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fechaCompra">Fecha de Compra:</label>
+          <input
+            type="date"
+            id="fechaCompra"
+            formControlName="fechaCompra"
+            class="form-control"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="proveedorId">Proveedor (Opcional):</label>
+          <select
+            id="proveedorId"
+            formControlName="proveedorId"
+            class="form-control"
+            [disabled]="cargandoClientes"
+          >
+            <option value="">Sin proveedor</option>
+            <option *ngFor="let cliente of clientes" [value]="cliente.id">
+              {{ cliente.nombre }}
+            </option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lista de Chivos -->
+    <div class="seccion-chivos">
+      <div class="seccion-header">
+        <h3>Chivos a Comprar</h3>
+        <button type="button" class="btn-success" (click)="agregarChivo()">
+          ➕ Agregar Chivo
+        </button>
+      </div>
+
+      <div formArrayName="chivos" class="chivos-lista">
+        <div
+          *ngFor="let chivoForm of chivosArray.controls; let i = index"
+          [formGroupName]="i"
+          class="chivo-card"
+        >
+          <div class="chivo-card-header">
+            <h4>Chivo {{ i + 1 }}</h4>
+            <button
+              type="button"
+              class="btn-danger-small"
+              (click)="eliminarChivo(i)"
+              [disabled]="chivosArray.length === 1"
+            >
+              🗑️
+            </button>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nombre: *</label>
+              <input
+                type="text"
+                formControlName="nombre"
+                class="form-control"
+                placeholder="Ej: Capri"
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Sexo: *</label>
+              <select formControlName="sexo" class="form-control">
+                <option value="M">Macho</option>
+                <option value="H">Hembra</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Edad (meses): *</label>
+              <input
+                type="number"
+                formControlName="edadMeses"
+                class="form-control"
+                min="0"
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Precio de Compra: * (COP)</label>
+              <input
+                type="number"
+                formControlName="precioCompra"
+                class="form-control"
+                min="0"
+                placeholder="0"
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Peso Inicial (Kg):</label>
+              <input
+                type="number"
+                formControlName="ultimoPesoKg"
+                class="form-control"
+                min="0"
+                step="0.1"
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Ubicación:</label>
+              <input
+                type="text"
+                formControlName="ubicacion"
+                class="form-control"
+                placeholder="Corral Principal"
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Estado Productivo:</label>
+              <select formControlName="estadoProductivo" class="form-control">
+                <option value="Normal">Normal</option>
+                <option value="Gestante">Gestante</option>
+                <option value="Lactante">Lactante</option>
+                <option value="Enfermo">Enfermo</option>
+                <option value="Cría">Cría</option>
+              </select>
+            </div>
+
+            <div class="form-group full-width">
+              <label>Observaciones:</label>
+              <textarea
+                formControlName="observaciones"
+                class="form-control"
+                rows="2"
+                placeholder="Notas adicionales sobre este chivo..."
+              ></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resumen -->
+    <div class="seccion-resumen">
+      <h3>Resumen de la Compra</h3>
+      <div class="resumen-info">
+        <p><strong>Total de chivos:</strong> {{ chivosArray.length }}</p>
+        <p class="total-gasto">
+          <strong>Total a gastar:</strong> ${{ calcularTotalGasto() | number:'1.0-0' }} COP
+        </p>
+      </div>
+    </div>
+
+    <!-- Botones -->
+    <div class="form-actions">
+      <button
+        type="button"
+        class="btn-secondary"
+        (click)="cancelar()"
+        [disabled]="enviando"
+      >
+        Cancelar
+      </button>
+      <button
+        type="submit"
+        class="btn-primary"
+        [disabled]="formularioCompra.invalid || enviando"
+      >
+        {{ enviando ? 'Registrando...' : '✅ Confirmar Compra' }}
+      </button>
+    </div>
+  </form>
+</div>

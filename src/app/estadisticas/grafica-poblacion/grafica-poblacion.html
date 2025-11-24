@@ -1,0 +1,53 @@
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <h1>Población por Estado Productivo</h1>
+      <p class="subtitle">Distribución de animales según su etapa productiva</p>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="status">Cargando datos...</div>
+  <div *ngIf="errorMsg" class="status error">{{ errorMsg }}</div>
+
+  <div *ngIf="!loading && poblacion" class="content-grid">
+    <!-- Resumen Total -->
+    <div class="summary-card">
+      <div class="summary-icon">🐐</div>
+      <div class="summary-content">
+        <div class="summary-label">Total de Animales</div>
+        <div class="summary-value">{{ getTotal() }}</div>
+      </div>
+    </div>
+
+    <!-- Estados Productivos -->
+    <div class="estados-card">
+      <h2 class="section-title">📊 Distribución por Estado Productivo</h2>
+      <div class="estados-list">
+        <div class="estado-item" *ngFor="let estado of estadosProductivos; let i = index">
+          <div class="estado-header">
+            <span class="estado-nombre">{{ estado.key }}</span>
+            <span class="estado-cantidad">{{ estado.value }} animales</span>
+          </div>
+          <div class="progress-bar-container">
+            <div 
+              class="progress-bar" 
+              [ngClass]="getColorClass(i)"
+              [style.width.%]="getPorcentaje(estado.value)"
+            ></div>
+          </div>
+          <div class="estado-porcentaje">{{ getPorcentaje(estado.value).toFixed(1) }}%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cards Individuales -->
+    <div class="cards-grid">
+      <div class="info-card" *ngFor="let estado of estadosProductivos; let i = index" [ngClass]="getColorClass(i)">
+        <div class="card-icon">🔸</div>
+        <div class="card-label">{{ estado.key }}</div>
+        <div class="card-value">{{ estado.value }}</div>
+        <div class="card-percent">{{ getPorcentaje(estado.value).toFixed(1) }}%</div>
+      </div>
+    </div>
+  </div>
+</div>

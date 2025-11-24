@@ -1,0 +1,150 @@
+<div class="lista-wrapper">
+  <div class="lista-header">
+    <h2>Gestión de chivos</h2>
+    <div class="header-actions">
+      <button class="btn-success" (click)="irComprar()">🛒 Comprar chivos</button>
+      <button class="btn-primary" (click)="irRegistrar()">➕ Registrar chivo</button>
+      <button class="btn-info" (click)="irNacimiento()">👶 Registrar nacimiento</button>
+      <button class="btn-danger" (click)="irMuerte()">💀 Registrar muerte</button>
+    </div>
+  </div>
+
+  <!-- PANEL DE BÚSQUEDA Y FILTROS -->
+  <div class="filtros-panel">
+    <div class="filtros-row">
+      <div class="filtro-item filtro-busqueda">
+        <label>🔍 Buscar por nombre</label>
+        <input 
+          type="text" 
+          [(ngModel)]="busqueda" 
+          (input)="aplicarFiltros()"
+          placeholder="Escribe el nombre..."
+          class="input-busqueda"
+        />
+      </div>
+
+      <div class="filtro-item">
+        <label>Sexo</label>
+        <select [(ngModel)]="filtroSexo" (change)="aplicarFiltros()">
+          <option *ngFor="let s of sexos" [value]="s">
+            {{ s === 'Todos' ? 'Todos' : (s === 'M' ? 'Macho' : 'Hembra') }}
+          </option>
+        </select>
+      </div>
+
+      <div class="filtro-item">
+        <label>Estado productivo</label>
+        <select [(ngModel)]="filtroEstado" (change)="aplicarFiltros()">
+          <option *ngFor="let e of estados" [value]="e">{{ e }}</option>
+        </select>
+      </div>
+
+      <div class="filtro-item">
+        <label>Corral</label>
+        <select [(ngModel)]="filtroCorral" (change)="aplicarFiltros()">
+          <option value="">Todos</option>
+          <option *ngFor="let c of corrales" [value]="c">{{ c }}</option>
+        </select>
+      </div>
+
+      <div class="filtro-item">
+        <label>Estado</label>
+        <select [(ngModel)]="filtroActivo" (change)="aplicarFiltros()">
+          <option value="Todos">Todos</option>
+          <option value="Activo">Activo</option>
+          <option value="Inactivo">Inactivo</option>
+        </select>
+      </div>
+
+      <div class="filtro-item">
+        <button class="btn-clear" (click)="limpiarFiltros()">🗑️ Limpiar</button>
+      </div>
+    </div>
+
+    <div class="resultados-info">
+      <span>📊 Mostrando <strong>{{ chivosFiltrados.length }}</strong> de <strong>{{ chivos.length }}</strong> chivos</span>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="status">Cargando chivos...</div>
+  <div *ngIf="errorMsg" class="status error">{{ errorMsg }}</div>
+
+  <table *ngIf="!loading && chivosFiltrados.length" class="goats-table">
+    <thead>
+      <tr>
+        <th class="sortable" (click)="cambiarOrden('nombre')">
+          Nombre
+          <span class="sort-icon" *ngIf="ordenarPor === 'nombre'">
+            {{ ordenDireccion === 'asc' ? '▲' : '▼' }}
+          </span>
+        </th>
+        <th>Sexo</th>
+        <th class="sortable" (click)="cambiarOrden('edad')">
+          Edad (meses)
+          <span class="sort-icon" *ngIf="ordenarPor === 'edad'">
+            {{ ordenDireccion === 'asc' ? '▲' : '▼' }}
+          </span>
+        </th>
+        <th>Estado</th>
+        <th>Ubicación</th>
+        <th class="sortable" (click)="cambiarOrden('peso')">
+          Peso (kg)
+          <span class="sort-icon" *ngIf="ordenarPor === 'peso'">
+            {{ ordenDireccion === 'asc' ? '▲' : '▼' }}
+          </span>
+        </th>
+        <th class="sortable" (click)="cambiarOrden('precio')">
+          Precio
+          <span class="sort-icon" *ngIf="ordenarPor === 'precio'">
+            {{ ordenDireccion === 'asc' ? '▲' : '▼' }}
+          </span>
+        </th>
+        <th>Activo</th>
+        <th>Vendido</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let ch of chivosFiltrados" [class.row-inactive]="!ch.activo">
+        <td><strong>{{ ch.nombre }}</strong></td>
+        <td>
+          <span class="badge-sexo" [class.badge-macho]="ch.sexo === 'M'" [class.badge-hembra]="ch.sexo === 'H'">
+            {{ ch.sexo === 'M' ? '♂ Macho' : '♀ Hembra' }}
+          </span>
+        </td>
+        <td>{{ ch.edadMeses }}</td>
+        <td>
+          <span class="badge-estado" [class]="'estado-' + ch.estadoProductivo.toLowerCase()">
+            {{ ch.estadoProductivo }}
+          </span>
+        </td>
+        <td>{{ ch.ubicacion || 'Sin asignar' }}</td>
+        <td>{{ ch.ultimoPesoKg ? (ch.ultimoPesoKg + ' kg') : 'N/A' }}</td>
+        <td>{{ ch.precio ? ('$' + (ch.precio | number:'1.0-0')) : 'N/A' }}</td>
+        <td>
+          <span [class]="ch.activo ? 'badge-activo' : 'badge-inactivo'">
+            {{ ch.activo ? '✓ Sí' : '✗ No' }}
+          </span>
+        </td>
+        <td>
+          <span [class]="ch.vendido ? 'badge-vendido' : 'badge-disponible'">
+            {{ ch.vendido ? '💰 Sí' : 'No' }}
+          </span>
+        </td>
+        <td>
+          <button class="btn-link" (click)="irDetalle(ch.id)">Ver</button>
+          <button class="btn-link-secondary" (click)="irMovimientos(ch.id)">Historial</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!loading && chivos.length && !chivosFiltrados.length" class="empty-filter">
+    <p>🔍 No se encontraron chivos con los filtros aplicados.</p>
+    <button class="btn-secondary" (click)="limpiarFiltros()">Limpiar filtros</button>
+  </div>
+
+  <p *ngIf="!loading && !chivos.length" class="status">
+    No hay chivos registrados todavía. Haz clic en <b>"Registrar chivo"</b> para crear el primero.
+  </p>
+</div>

@@ -1,0 +1,167 @@
+.detalle-wrapper {
+  background: #020617;
+  border-radius: 10px;
+  border: 1px solid #1f2937;
+  padding: 16px;
+  color: #e5e7eb;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.detalle-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.acciones-header {
+  display: flex;
+  gap: 8px;
+}
+
+.detalle-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.detalle-card {
+  background: #020617;
+  border-radius: 8px;
+  border: 1px solid #1f2937;
+  padding: 12px;
+}
+
+.detalle-card h3 {
+  margin-top: 0;
+  font-size: 15px;
+}
+
+.detalle-movimientos-resumen h3 {
+  margin-bottom: 8px;
+}
+
+.detalle-movimientos-resumen ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.detalle-movimientos-resumen li + li {
+  margin-top: 4px;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-warning,
+.btn-success,
+.btn-danger,
+.btn-info {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background: #3b82f6;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #2563eb;
+}
+
+.btn-secondary {
+  border: 1px solid #4b5563;
+  background: transparent;
+  color: #e5e7eb;
+}
+
+.btn-secondary:hover {
+  background: #374151;
+}
+
+.btn-info {
+  background: #06b6d4;
+  color: white;
+}
+
+.btn-info:hover {
+  background: #0891b2;
+}
+
+.btn-warning {
+  background: #d97706;
+  color: white;
+}
+
+.btn-warning:hover {
+  background: #b45309;
+}
+
+.btn-success {
+  border: none;
+  background: #10b981;
+  color: white;
+}
+
+.btn-success:hover {
+  background: #059669;
+}
+
+.btn-danger {
+  border: none;
+  background: #dc2626;
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #b91c1c;
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: #3b82f6;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.btn-link:hover {
+  text-decoration: underline;
+}
+
+.status {
+  font-size: 14px;
+  margin-top: 8px;
+  color: #9ca3af;
+}
+
+.status.error {
+  color: #f97373;
+}
+
+/* GRÁFICA DE PESO */
+.detalle-chart {
+  background: #0f172a;
+  border: 1px solid #1f2937;
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.detalle-chart h3 {
+  margin: 0 0 16px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #e5e7eb;
+}
+
+.chart-container {
+  position: relative;
+  height: 300px;
+}

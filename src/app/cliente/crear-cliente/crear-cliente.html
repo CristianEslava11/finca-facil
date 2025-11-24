@@ -1,0 +1,81 @@
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <h1>Crear Nuevo Cliente</h1>
+      <p class="subtitle">Registra un nuevo cliente en el sistema</p>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="status">Creando cliente...</div>
+
+  <div class="form-card">
+    <form [formGroup]="clienteForm" (ngSubmit)="crearCliente()">
+      <div class="form-section">
+        <h2 class="section-title">👤 Información Personal</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="nombre">Nombre <span class="required">*</span></label>
+            <input
+              type="text"
+              id="nombre"
+              formControlName="nombre"
+              class="form-input"
+              placeholder="Nombre del cliente"
+            />
+            <span class="error-text" *ngIf="clienteForm.get('nombre')?.invalid && clienteForm.get('nombre')?.touched">
+              El nombre es obligatorio
+            </span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              formControlName="email"
+              class="form-input"
+              placeholder="correo@ejemplo.com"
+            />
+            <span class="error-text" *ngIf="clienteForm.get('email')?.invalid && clienteForm.get('email')?.touched">
+              Ingresa un email válido
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h2 class="section-title">📞 Información de Contacto</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="telefono">Teléfono</label>
+            <input
+              type="text"
+              id="telefono"
+              formControlName="telefono"
+              class="form-input"
+              placeholder="3001234567"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="direccion">Dirección</label>
+            <input
+              type="text"
+              id="direccion"
+              formControlName="direccion"
+              class="form-input"
+              placeholder="Calle 123 #45-67"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" (click)="cancelar()">← Cancelar</button>
+        <button type="submit" class="btn-primary" [disabled]="clienteForm.invalid || loading">
+          💾 Crear Cliente
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

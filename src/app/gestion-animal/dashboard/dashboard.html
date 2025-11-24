@@ -1,0 +1,77 @@
+﻿<!-- CARDS -->
+<section class="cards">
+  <div class="card">
+    <h3>Total chivos</h3>
+    <p class="card-number">{{ stats.total }}</p>
+  </div>
+
+  <div class="card">
+    <h3>Machos</h3>
+    <p class="card-number">{{ stats.machos }}</p>
+  </div>
+
+  <div class="card">
+    <h3>Hembras</h3>
+    <p class="card-number">{{ stats.hembras }}</p>
+  </div>
+
+  <div class="card">
+    <h3>En lactancia</h3>
+    <p class="card-number">{{ stats.lactancia }}</p>
+  </div>
+
+  <div class="card">
+    <h3>En gestación</h3>
+    <p class="card-number">{{ stats.gestacion }}</p>
+  </div>
+
+  <div class="card">
+    <h3>Activos</h3>
+    <p class="card-number">{{ stats.activos }}</p>
+  </div>
+
+  <div class="card">
+    <h3>Vendidos</h3>
+    <p class="card-number">{{ stats.vendidos }}</p>
+  </div>
+</section>
+
+<!-- TABLE SECTION -->
+<section class="section-table">
+  <div class="section-header">
+    <h2>Resumen rápido de inventario</h2>
+    <button class="btn-primary" (click)="irListaChivos()">Ver lista completa</button>
+  </div>
+
+  <div *ngIf="loading" class="status">Cargando datos...</div>
+  <div *ngIf="errorMsg" class="status error">{{ errorMsg }}</div>
+
+  <table *ngIf="!loading && chivos.length" class="goats-table">
+    <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Sexo</th>
+      <th>Edad (meses)</th>
+      <th>Estado</th>
+      <th>Ubicación</th>
+      <th>Activo</th>
+      <th>Vendido</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let ch of chivos | slice:0:8">
+      <td>{{ ch.nombre }}</td>
+      <td>{{ ch.sexo === 'M' ? 'Macho' : 'Hembra' }}</td>
+      <td>{{ ch.edadMeses }}</td>
+      <td>{{ ch.estadoProductivo }}</td>
+      <td>{{ ch.ubicacion }}</td>
+      <td>{{ ch.activo ? 'Sí' : 'No' }}</td>
+      <td>{{ ch.vendido ? 'Sí' : 'No' }}</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="!loading && !chivos.length" class="status">
+    Todavía no hay chivos registrados. Empieza creando el primero desde "Gestión de chivos".
+  </p>
+</section>

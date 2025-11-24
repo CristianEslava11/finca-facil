@@ -1,0 +1,122 @@
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <h1>👶 Registrar Nacimiento</h1>
+      <p class="subtitle">Registra el nacimiento de una nueva cría</p>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="status">Registrando nacimiento...</div>
+
+  <div class="form-card">
+    <form [formGroup]="formNacimiento" (ngSubmit)="registrarNacimiento()">
+      
+      <!-- Sección: Información de la Madre -->
+      <div class="form-section">
+        <h2 class="section-title">🐐 Madre</h2>
+        <div class="form-group">
+          <label for="madreId">Seleccionar madre <span class="required">*</span></label>
+          <select 
+            id="madreId" 
+            formControlName="madreId"
+            [class.error]="hasError('madreId')">
+            <option value="">-- Selecciona una hembra --</option>
+            <option *ngFor="let madre of madres" [value]="madre.id">
+              {{ madre.nombre }} ({{ madre.edadMeses }} meses)
+            </option>
+          </select>
+          <span class="error-message" *ngIf="hasError('madreId')">
+            Debes seleccionar la madre
+          </span>
+          <div *ngIf="cargandoMadres" class="help-text">Cargando hembras disponibles...</div>
+        </div>
+      </div>
+
+      <!-- Sección: Información de la Cría -->
+      <div class="form-section">
+        <h2 class="section-title">👶 Información de la Cría</h2>
+        
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="nombreCria">Nombre de la cría <span class="required">*</span></label>
+            <input
+              type="text"
+              id="nombreCria"
+              formControlName="nombreCria"
+              placeholder="Ej: Luna"
+              [class.error]="hasError('nombreCria')"
+            />
+            <span class="error-message" *ngIf="hasError('nombreCria')">
+              El nombre debe tener al menos 2 caracteres
+            </span>
+          </div>
+
+          <div class="form-group">
+            <label for="sexoCria">Sexo <span class="required">*</span></label>
+            <select id="sexoCria" formControlName="sexoCria">
+              <option value="H">Hembra</option>
+              <option value="M">Macho</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="fechaNacimiento">Fecha de nacimiento <span class="required">*</span></label>
+            <input
+              type="date"
+              id="fechaNacimiento"
+              formControlName="fechaNacimiento"
+              [class.error]="hasError('fechaNacimiento')"
+            />
+            <span class="error-message" *ngIf="hasError('fechaNacimiento')">
+              La fecha de nacimiento es requerida
+            </span>
+          </div>
+
+          <div class="form-group">
+            <label for="pesoNacimiento">Peso al nacer (kg)</label>
+            <input
+              type="number"
+              id="pesoNacimiento"
+              formControlName="pesoNacimiento"
+              step="0.1"
+              placeholder="Ej: 3.5"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Sección: Observaciones -->
+      <div class="form-section">
+        <h2 class="section-title">📝 Observaciones</h2>
+        <div class="form-group">
+          <label for="observaciones">Notas adicionales</label>
+          <textarea
+            id="observaciones"
+            formControlName="observaciones"
+            rows="3"
+            placeholder="Ej: Parto sin complicaciones, cría saludable..."
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- Botones de acción -->
+      <div class="form-actions">
+        <button 
+          type="submit" 
+          class="btn-primary" 
+          [disabled]="loading || formNacimiento.invalid">
+          {{ loading ? 'Registrando...' : 'Registrar Nacimiento' }}
+        </button>
+        <button 
+          type="button" 
+          class="btn-secondary" 
+          (click)="cancelar()"
+          [disabled]="loading">
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
